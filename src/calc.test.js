@@ -41,3 +41,15 @@ test("a negative tip percent is rejected with a clear message", () => {
   assert.equal(result.ok, false);
   assert.equal(result.error, "Tip percent can't be negative.");
 });
+
+test("a non-numeric bill is rejected with a clear message", () => {
+  const result = calculateTip("abc", "15");
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "Enter a valid bill amount.");
+});
+
+test("a non-numeric tip percent is rejected with a clear message", () => {
+  const result = calculateTip("20", "abc");
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "Enter a valid tip percent.");
+});

@@ -25,27 +25,37 @@ $ npm test
 > test
 > node --test
 
-✔ rounds a fractional tip to the nearest cent (0.310295ms)
-✔ a zero bill produces a zero tip and zero total (0.054958ms)
-✔ an empty bill is treated as zero (0.049708ms)
-✔ an empty tip percent is treated as zero, leaving the total equal to the bill (0.043583ms)
-✔ a negative bill is rejected with a clear message (0.317128ms)
-✔ a negative tip percent is rejected with a clear message (0.048917ms)
-ℹ tests 6
+✔ rounds a fractional tip to the nearest cent (0.336419ms)
+✔ a zero bill produces a zero tip and zero total (0.051209ms)
+✔ an empty bill is treated as zero (0.046959ms)
+✔ an empty tip percent is treated as zero, leaving the total equal to the bill (0.042876ms)
+✔ a negative bill is rejected with a clear message (0.049584ms)
+✔ a negative tip percent is rejected with a clear message (0.0395ms)
+✔ a non-numeric bill is rejected with a clear message (0.052084ms)
+✔ a non-numeric tip percent is rejected with a clear message (0.035708ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 6
+ℹ pass 8
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 27.457668
+ℹ duration_ms 28.382907
 ```
 
 Exit code: 0.
 
 ## Run
 
-Static page, no server required: open `index.html` in a browser. To serve it over HTTP instead: `npx --yes serve .` (or any static file server) and visit the printed URL.
+Opening `index.html` directly over `file://` does not work and is not a supported way to run this page. `<script type="module">` is fetched with CORS semantics, and a `file://` document has a null origin, so the browser blocks the load of `src/app.js`. Verified this directly with a headless browser (`chromium --headless=new`) driven over the Chrome DevTools Protocol: loading `file:///workspace/project/index.html`, setting the bill and tip fields, and dispatching `input` events left the tip/total outputs at their initial `$0.00` and logged `Access to script at 'file:///workspace/project/src/app.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, ... http, https, ...` to the console.
+
+The documented way to run the page is a static file server:
+
+```
+$ npx --yes serve .
+```
+
+(or `python3 -m http.server`, or any other static file server), then visit the printed URL. Verified the same CDP harness against `python3 -m http.server 8112`: `http://localhost:8112/index.html` loaded with no console errors, `src/app.js` was served with `Content-type: text/javascript` (satisfying the module-script MIME-type requirement), and setting bill `100` / tip `10` produced `tipOutput: "$10.00"`, `totalOutput: "$110.00"` in the DOM.
 
 ## Note on the pinned test command
 

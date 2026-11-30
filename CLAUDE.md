@@ -33,7 +33,7 @@ Read this before touching any file in this repo. It is the spec. Constraints are
 - Unit tests only, in `src/calc.test.js`, against `src/calc.js`. No browser/e2e tests — the DOM layer is a thin, untested wrapper by design (see `docs/why.md`).
 - Runner: `node --test` (bare, run from the repo root — it auto-discovers every `*.test.js` under `src/`).
 - Command: `npm test` (defined in `package.json` to run the line above).
-- Required cases, exhaustive for this version: rounding to cents, a zero bill, an empty bill, a negative bill rejected with a clear message, a negative tip percent rejected with a clear message.
+- Required cases, exhaustive for this version: rounding to cents, a zero bill, an empty bill, a negative bill rejected with a clear message, a negative tip percent rejected with a clear message, a non-numeric bill rejected with a clear message, a non-numeric tip percent rejected with a clear message.
 
 ## `calc.js` contract
 

@@ -13,14 +13,11 @@ function formatCents(cents) {
 function render() {
   const result = calculateTip(billInput.value, tipInput.value);
 
-  if (result.ok) {
-    tipOutput.textContent = formatCents(result.tipCents);
-    totalOutput.textContent = formatCents(result.totalCents);
-    errorOutput.textContent = "";
-  } else {
-    errorOutput.textContent = result.error;
-  }
+  tipOutput.textContent = result.ok ? formatCents(result.tipCents) : "—";
+  totalOutput.textContent = result.ok ? formatCents(result.totalCents) : "—";
+  errorOutput.textContent = result.ok ? "" : result.error;
 }
 
 billInput.addEventListener("input", render);
 tipInput.addEventListener("input", render);
+render();
