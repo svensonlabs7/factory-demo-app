@@ -25,25 +25,32 @@ $ npm test
 > test
 > node --test
 
-✔ rounds a fractional tip to the nearest cent (0.336419ms)
-✔ a zero bill produces a zero tip and zero total (0.051209ms)
-✔ an empty bill is treated as zero (0.046959ms)
-✔ an empty tip percent is treated as zero, leaving the total equal to the bill (0.042876ms)
-✔ a negative bill is rejected with a clear message (0.049584ms)
-✔ a negative tip percent is rejected with a clear message (0.0395ms)
-✔ a non-numeric bill is rejected with a clear message (0.052084ms)
-✔ a non-numeric tip percent is rejected with a clear message (0.035708ms)
-ℹ tests 8
+✔ rounds a fractional tip to the nearest cent (0.408668ms)
+✔ a zero bill produces a zero tip and zero total (0.056541ms)
+✔ an empty bill is treated as zero (0.047708ms)
+✔ an empty tip percent is treated as zero, leaving the total equal to the bill (0.04375ms)
+✔ a negative bill is rejected with a clear message (0.04475ms)
+✔ a negative tip percent is rejected with a clear message (0.044583ms)
+✔ a non-numeric bill is rejected with a clear message (0.037542ms)
+✔ a non-numeric tip percent is rejected with a clear message (0.043209ms)
+✔ a hex-notation bill is rejected as invalid, not parsed (0.047667ms)
+✔ an exponent-notation tip percent is rejected as invalid, not parsed (0.073208ms)
+✔ a whitespace-only bill is rejected as invalid, not treated as zero (0.045209ms)
+✔ a bill amount over the sanity cap is rejected with a clear message (0.036083ms)
+✔ a tip percent over the sanity cap is rejected with a clear message (0.043709ms)
+✔ formatCents renders a dollar amount with two decimal places (0.032875ms)
+✔ formatCents renders zero cents as $0.00 (0.024541ms)
+ℹ tests 15
 ℹ suites 0
-ℹ pass 8
+ℹ pass 15
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 28.382907
+ℹ duration_ms 28.278742
 ```
 
-Exit code: 0.
+Exit code: 0. (Test count went from 8 to 15 this round: 7 new cases for hex/exponent rejection, whitespace-only rejection, the magnitude cap on both fields, and `formatCents`, added while closing the `calc.js` parse/format boundary findings — see `CLAUDE.md`'s updated contract section.)
 
 ## Run
 

@@ -33,17 +33,20 @@ Read this before touching any file in this repo. It is the spec. Constraints are
 - Unit tests only, in `src/calc.test.js`, against `src/calc.js`. No browser/e2e tests — the DOM layer is a thin, untested wrapper by design (see `docs/why.md`).
 - Runner: `node --test` (bare, run from the repo root — it auto-discovers every `*.test.js` under `src/`).
 - Command: `npm test` (defined in `package.json` to run the line above).
-- Required cases, exhaustive for this version: rounding to cents, a zero bill, an empty bill, a negative bill rejected with a clear message, a negative tip percent rejected with a clear message, a non-numeric bill rejected with a clear message, a non-numeric tip percent rejected with a clear message.
+- Required cases, exhaustive for this version: rounding to cents, a zero bill, an empty bill, a negative bill rejected with a clear message, a negative tip percent rejected with a clear message, a non-numeric bill rejected with a clear message, a non-numeric tip percent rejected with a clear message, a hex or exponent-notation bill or tip percent rejected, a whitespace-only bill rejected, an excessively large bill or tip percent rejected.
 
 ## `calc.js` contract
 
-- Exports exactly one function: `calculateTip(billInput, tipPercentInput)`.
+- Exports `calculateTip(billInput, tipPercentInput)`, the validation and arithmetic.
+- Exports `formatCents(cents)`, which renders integer cents as a `"$X.XX"` string; `app.js` must not perform this conversion itself.
 - Inputs are whatever a text/number `<input>` yields: a string, or `""` for empty.
 - Returns a discriminated union:
   - `{ ok: true, tipCents, totalCents }` — integers, cents, no floating-point dollars.
-  - `{ ok: false, error: string }` — `error` is a complete, human-readable sentence.
+  - `{ ok: false, error: string, field: "bill" | "tip" }` — `error` is a complete, human-readable sentence; `field` names which input caused the failure.
 - `""` and `"0"` both parse to `0` and are valid (not errors).
 - A negative bill or a negative tip percent is rejected; it is not clamped or silently fixed.
+- Non-decimal formats (hex like `"0x10"`, exponent notation like `"1e3"`, whitespace-only strings) are rejected as invalid, not parsed.
+- Bill amount and tip percent are each capped at a sanity magnitude (one billion dollars, 1000%) and rejected as "too large" above it, so the cents arithmetic in `calculateTip` can never exceed `Number.MAX_SAFE_INTEGER`.
 - `calc.js` must not import or reference `document`, `window`, or any DOM API.
 
 ## Constraints (exhaustive)

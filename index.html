@@ -45,6 +45,9 @@
       color: #b00020;
       min-height: 1.25rem;
     }
+    input[aria-invalid="true"] {
+      border-color: #b00020;
+    }
   </style>
 </head>
 <body>
@@ -58,7 +61,7 @@
 
   <div id="error" role="alert"></div>
 
-  <div class="results">
+  <div class="results" aria-live="polite">
     <div>
       Tip
       <span id="tipOutput">$0.00</span>
