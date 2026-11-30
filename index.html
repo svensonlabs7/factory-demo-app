@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tip Calculator</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 360px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1a1a1a;
+    }
+    h1 {
+      font-size: 1.25rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      font-size: 1rem;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      box-sizing: border-box;
+    }
+    .results {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .results div {
+      text-align: center;
+    }
+    .results span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    #error {
+      margin-top: 1rem;
+      color: #b00020;
+      min-height: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tip Calculator</h1>
+
+  <label for="bill">Bill amount</label>
+  <input id="bill" type="number" inputmode="decimal" placeholder="0.00" />
+
+  <label for="tip">Tip percent</label>
+  <input id="tip" type="number" inputmode="decimal" placeholder="0" />
+
+  <div id="error" role="alert"></div>
+
+  <div class="results">
+    <div>
+      Tip
+      <span id="tipOutput">$0.00</span>
+    </div>
+    <div>
+      Total
+      <span id="totalOutput">$0.00</span>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
