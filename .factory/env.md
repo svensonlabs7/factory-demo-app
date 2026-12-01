@@ -30,9 +30,9 @@ $ npx vitest run
 
 
  Test Files  1 passed (1)
-      Tests  9 passed (9)
-   Start at  08:44:42
-   Duration  83ms (transform 72%, import 16%, tests 6%, worker 5%)
+      Tests  11 passed (11)
+   Start at  08:59:23
+   Duration  80ms (transform 67%, import 19%, tests 8%, worker 6%)
 ```
 
 ## Run

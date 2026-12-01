@@ -46,10 +46,24 @@ describe("computeTip", () => {
     });
   });
 
-  it("rejects a bill that overflows to Infinity", () => {
+  it("rejects a bill above the maximum allowed amount", () => {
     expect(computeTip("1e999", "10")).toEqual({
       ok: false,
       error: "Enter a valid bill amount.",
+    });
+  });
+
+  it("rejects a bill that would overflow the cent-rounding math", () => {
+    expect(computeTip("2e306", "10")).toEqual({
+      ok: false,
+      error: "Enter a valid bill amount.",
+    });
+  });
+
+  it("rejects a tip percent above the maximum allowed amount", () => {
+    expect(computeTip("50", "1e9")).toEqual({
+      ok: false,
+      error: "Enter a valid tip percent.",
     });
   });
 });

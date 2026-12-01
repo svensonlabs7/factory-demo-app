@@ -47,14 +47,14 @@
   <h1>Tip Calculator</h1>
 
   <label for="bill">Bill amount ($)</label>
-  <input id="bill" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" />
+  <input id="bill" type="number" step="0.01" min="0" max="1000000000" inputmode="decimal" placeholder="0.00" />
 
   <label for="tipPercent">Tip percent (%)</label>
-  <input id="tipPercent" type="number" step="1" min="0" inputmode="decimal" placeholder="0" />
+  <input id="tipPercent" type="number" step="1" min="0" max="1000" inputmode="decimal" placeholder="0" />
 
   <div class="results" aria-live="polite">
-    <p><span>Tip</span><span id="tip">$0.00</span></p>
-    <p><span>Total</span><span id="total">$0.00</span></p>
+    <p aria-atomic="true"><span>Tip</span><span id="tip">$0.00</span></p>
+    <p aria-atomic="true"><span>Total</span><span id="total">$0.00</span></p>
   </div>
 
   <p id="error" role="alert"></p>

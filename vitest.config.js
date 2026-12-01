@@ -1,9 +1,10 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    // Scopes discovery to the app's own tests. Vitest's default include glob
-    // also matches unrelated bun:test files under .claude/skills/ and fails on them.
-    include: ["src/**/*.test.js"],
+    // Keeps Vitest's default include glob (so a future test outside src/ isn't
+    // silently skipped) and only excludes the unrelated bun:test files under
+    // .claude/skills/, which Vitest can't resolve (they import "bun:test").
+    exclude: [...configDefaults.exclude, ".claude/**"],
   },
 });
