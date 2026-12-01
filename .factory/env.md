@@ -7,7 +7,7 @@ $ npm install
 ```
 
 ```
-added 35 packages, and audited 36 packages in 451ms
+added 35 packages, and audited 36 packages in 6s
 
 12 packages are looking for funding
   run `npm fund` for details
@@ -30,9 +30,9 @@ $ npx vitest run
 
 
  Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  08:33:36
-   Duration  85ms (transform 66%, import 19%, tests 7%, worker 7%)
+      Tests  9 passed (9)
+   Start at  08:44:42
+   Duration  83ms (transform 72%, import 16%, tests 6%, worker 5%)
 ```
 
 ## Run

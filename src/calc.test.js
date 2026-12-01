@@ -31,4 +31,25 @@ describe("computeTip", () => {
       error: "Tip percent cannot be negative.",
     });
   });
+
+  it("rejects a non-numeric bill with a clear message", () => {
+    expect(computeTip("abc", "15")).toEqual({
+      ok: false,
+      error: "Enter a valid bill amount.",
+    });
+  });
+
+  it("rejects a non-numeric tip percent with a clear message", () => {
+    expect(computeTip("50", "abc")).toEqual({
+      ok: false,
+      error: "Enter a valid tip percent.",
+    });
+  });
+
+  it("rejects a bill that overflows to Infinity", () => {
+    expect(computeTip("1e999", "10")).toEqual({
+      ok: false,
+      error: "Enter a valid bill amount.",
+    });
+  });
 });

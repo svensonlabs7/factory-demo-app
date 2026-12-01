@@ -5,21 +5,25 @@ Spec for this repo. Read this before touching code.
 ## Stack (exhaustive)
 
 - Runtime: static HTML + vanilla JS (ES modules). No framework, no bundler, no CSS framework.
-- Node.js `24.21.0` for tooling and tests only (not required to view the page).
+- Node.js `>=24` for tooling and tests only (not required to view the page).
 - Test runner: `vitest@5.1.2`, pinned exact in `package.json` (no `^`/`~`).
 - No other dependencies. Do not add one without updating this file.
 
 ## Folder structure (exhaustive)
 
 ```
-index.html          # the one page: markup + inline <style>, loads src/app.js
-src/calc.js          # pure calculation module — no DOM, no I/O
-src/app.js           # DOM wiring only — reads inputs, calls calc.js, writes outputs
-src/calc.test.js      # vitest unit tests for calc.js
+index.html        # the one page: markup + inline <style>, loads src/app.js
+src/calc.js       # pure calculation module — no DOM, no I/O
+src/app.js        # DOM wiring only — reads inputs, calls calc.js, writes outputs
+src/calc.test.js  # vitest unit tests for calc.js
+vitest.config.js  # scopes test discovery to src/ — see comment in the file
 package.json
+package-lock.json
+README.md
 CLAUDE.md
 docs/why.md
 .factory/env.md
+.gitignore
 ```
 
 ## Test strategy
