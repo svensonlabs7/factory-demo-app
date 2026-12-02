@@ -1,0 +1,13 @@
+{
+  "name": "tip-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static tip calculator page with a tested calculation module.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test src/tip-calculator.test.js"
+  }
+}
