@@ -5,6 +5,7 @@ import { calculateTip } from './tip-calculator.js';
 test('rounds the tip and total to the nearest cent', () => {
   assert.deepEqual(calculateTip(10, 20), { tip: 2, total: 12 });
   assert.deepEqual(calculateTip(19.99, 15), { tip: 3, total: 22.99 });
+  assert.deepEqual(calculateTip(2.25, 94), { tip: 2.12, total: 4.37 });
 });
 
 test('treats an empty bill and tip as zero', () => {

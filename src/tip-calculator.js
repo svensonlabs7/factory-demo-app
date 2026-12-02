@@ -1,8 +1,9 @@
 export function calculateTip(billAmount, tipPercent) {
   const bill = parseAmount(billAmount, 'Bill amount');
   const percent = parseAmount(tipPercent, 'Tip percent');
-  const tip = roundToCents(bill * (percent / 100));
-  return { tip, total: roundToCents(bill + tip) };
+  const billCents = Math.round(bill * 100);
+  const tipCents = Math.round((billCents * percent) / 100);
+  return { tip: tipCents / 100, total: (billCents + tipCents) / 100 };
 }
 
 function parseAmount(value, label) {
@@ -15,8 +16,4 @@ function parseAmount(value, label) {
     throw new Error(`${label} cannot be negative.`);
   }
   return n;
-}
-
-function roundToCents(value) {
-  return Math.round(value * 100) / 100;
 }
