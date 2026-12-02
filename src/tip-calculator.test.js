@@ -22,3 +22,11 @@ test('rejects a negative bill amount with a clear message', () => {
 test('rejects a negative tip percent with a clear message', () => {
   assert.throws(() => calculateTip(10, -15), /Tip percent cannot be negative\./);
 });
+
+test('rejects a non-numeric bill amount with a clear message', () => {
+  assert.throws(() => calculateTip('abc', 15), /Bill amount must be a number\./);
+});
+
+test('rejects a non-numeric tip percent with a clear message', () => {
+  assert.throws(() => calculateTip(10, 'abc'), /Tip percent must be a number\./);
+});

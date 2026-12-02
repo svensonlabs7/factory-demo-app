@@ -23,33 +23,36 @@ None. This is a static page with no bundler or transpile step; `index.html` load
 $ npm test
 
 > tip-calculator@1.0.0 test
-> node --test src/**/*.test.js
+> node --test src/tip-calculator.test.js
 ```
 
 ```
-✔ rounds the tip and total to the nearest cent (0.578585ms)
-✔ treats an empty bill and tip as zero (0.061167ms)
-✔ treats a zero bill and tip as zero (0.046375ms)
-✔ rejects a negative bill amount with a clear message (0.137792ms)
-✔ rejects a negative tip percent with a clear message (0.313292ms)
-ℹ tests 5
+✔ rounds the tip and total to the nearest cent (0.527253ms)
+✔ treats an empty bill and tip as zero (0.056251ms)
+✔ treats a zero bill and tip as zero (0.053501ms)
+✔ rejects a negative bill amount with a clear message (0.138209ms)
+✔ rejects a negative tip percent with a clear message (0.060917ms)
+✔ rejects a non-numeric bill amount with a clear message (0.047625ms)
+✔ rejects a non-numeric tip percent with a clear message (0.048959ms)
+ℹ tests 7
 ℹ suites 0
-ℹ pass 5
+ℹ pass 7
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 22.970679
+ℹ duration_ms 23.983947
 ```
+
+The test command names the single test file directly instead of a glob, so it has no shell- or Node-version-dependent expansion behavior.
 
 ## Manual verification (not part of the pass/fail gate above)
 
-Served `index.html` with `python3 -m http.server` and drove it in headless Chromium over CDP (bill/tip inputs set via DOM events, outputs read back):
+Served `index.html` with `python3 -m http.server` and loaded it in headless Chromium (`--dump-dom --virtual-time-budget=2000`): the ES module import resolved and the priming `update()` call ran with no thrown error, rendering the `$0.00`/`$0.00` placeholders for the still-empty inputs with the new `aria-live="polite" aria-atomic="true"` attributes present on `.results`.
+
+Calculation-module edge cases confirmed directly under Node against the fixed `calculateTip`:
 
 ```
-initial:              {tip: "$0.00", total: "$0.00", error: ""}
-bill=50 tip=20%:      {tip: "$10.00", total: "$60.00", error: ""}
-bill cleared:         {tip: "$0.00", total: "$0.00", error: ""}
-bill=-10 (negative):  {tip: "—", total: "—", error: "Bill amount cannot be negative."}
-bill=19.99 tip=15%:   {tip: "$3.00", total: "$22.99", error: ""}
+calculateTip('1e400', 10)  -> throws "Bill amount must be a number." (previously returned {tip: Infinity, total: Infinity})
+calculateTip(-10, 15)      -> throws "Bill amount cannot be negative."
 ```

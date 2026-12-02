@@ -1,24 +1,18 @@
 export function calculateTip(billAmount, tipPercent) {
-  const bill = toNumber(billAmount);
-  const percent = toNumber(tipPercent);
-
-  if (bill < 0) {
-    throw new Error('Bill amount cannot be negative.');
-  }
-  if (percent < 0) {
-    throw new Error('Tip percent cannot be negative.');
-  }
-
+  const bill = parseAmount(billAmount, 'Bill amount');
+  const percent = parseAmount(tipPercent, 'Tip percent');
   const tip = roundToCents(bill * (percent / 100));
-  const total = roundToCents(bill + tip);
-  return { tip, total };
+  return { tip, total: roundToCents(bill + tip) };
 }
 
-function toNumber(value) {
+function parseAmount(value, label) {
   if (value === '' || value == null) return 0;
   const n = Number(value);
-  if (Number.isNaN(n)) {
-    throw new Error('Bill amount and tip percent must be numbers.');
+  if (!Number.isFinite(n)) {
+    throw new Error(`${label} must be a number.`);
+  }
+  if (n < 0) {
+    throw new Error(`${label} cannot be negative.`);
   }
   return n;
 }
